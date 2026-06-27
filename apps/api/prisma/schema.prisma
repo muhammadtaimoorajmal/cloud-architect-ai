@@ -1,0 +1,103 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = "file:./dev.db"
+}
+
+model User {
+  id           String      @id @default(uuid())
+  name         String?
+  email        String      @unique
+  passwordHash String
+  role         String      @default("USER")
+  createdAt    DateTime    @default(now())
+  updatedAt    DateTime    @updatedAt
+  teams        UserTeam[]
+  projects     Project[]   @relation("UserProjects")
+  ownedTeams   Team[]      @relation("TeamOwner")
+}
+
+model Team {
+  id        String      @id @default(uuid())
+  name      String
+  ownerId   String
+  owner     User        @relation("TeamOwner", fields: [ownerId], references: [id])
+  createdAt DateTime    @default(now())
+  updatedAt DateTime    @updatedAt
+  members   UserTeam[]
+  projects  Project[]
+}
+
+model UserTeam {
+  userId String
+  teamId String
+  role   String @default("MEMBER")
+  user   User   @relation(fields: [userId], references: [id])
+  team   Team   @relation(fields: [teamId], references: [id])
+
+  @@id([userId, teamId])
+}
+
+model Project {
+  id          String      @id @default(uuid())
+  name        String
+  description String?
+  ownerUserId String?
+  ownerTeamId String?
+  createdAt   DateTime    @default(now())
+  updatedAt   DateTime    @updatedAt
+
+  ownerUser User? @relation("UserProjects", fields: [ownerUserId], references: [id])
+  ownerTeam Team? @relation(fields: [ownerTeamId], references: [id])
+
+  diagrams  Diagram[]
+}
+
+model Diagram {
+  id          String      @id @default(uuid())
+  projectId   String
+  title       String
+  data        String      @default("{}")
+  createdAt   DateTime    @default(now())
+  updatedAt   DateTime    @updatedAt
+
+  project     Project     @relation(fields: [projectId], references: [id])
+  resources   Resource[]
+  exports     Export[]
+  analysis    AnalysisRun[]
+}
+
+model Resource {
+  id        String   @id @default(uuid())
+  diagramId String
+  type      String
+  config    String   @default("{}")
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  diagram   Diagram  @relation(fields: [diagramId], references: [id])
+}
+
+model Export {
+  id        String   @id @default(uuid())
+  diagramId String
+  type      String
+  status    String   @default("Pending")
+  outputUri String?
+  createdAt DateTime @default(now())
+
+  diagram   Diagram  @relation(fields: [diagramId], references: [id])
+}
+
+model AnalysisRun {
+  id         String   @id @default(uuid())
+  diagramId  String
+  type       String
+  result     String   @default("{}")
+  runAt      DateTime @default(now())
+
+  diagram    Diagram  @relation(fields: [diagramId], references: [id])
+}

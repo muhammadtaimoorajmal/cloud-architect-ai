@@ -1,159 +1,100 @@
-# Turborepo starter
+<div align="center">
+  <img src="https://img.shields.io/badge/Next.js-000000?style=for-the-badge&logo=nextdotjs&logoColor=white" alt="Next.js" />
+  <img src="https://img.shields.io/badge/Express.js-404D59?style=for-the-badge" alt="Express.js" />
+  <img src="https://img.shields.io/badge/Tailwind_CSS-38B2AC?style=for-the-badge&logo=tailwind-css&logoColor=white" alt="Tailwind CSS" />
+  <img src="https://img.shields.io/badge/Prisma-3982CE?style=for-the-badge&logo=Prisma&logoColor=white" alt="Prisma" />
+  <img src="https://img.shields.io/badge/Terraform-7B42BC?style=for-the-badge&logo=terraform&logoColor=white" alt="Terraform" />
+  
+  <br />
+  <br />
+  <h1>🚀 Cloud Architect AI</h1>
+  <p><strong>Intelligent Multi-Cloud Architecture Diagramming & Infrastructure-as-Code Generator</strong></p>
+  
+  <p>
+    <a href="https://github.com/muhammadtaimoorajmal">Muhammad Taimoor Ajmal</a> • 
+    <a href="https://www.linkedin.com/in/muhammadtaimoorajmal/">LinkedIn</a>
+  </p>
+</div>
 
-This Turborepo starter is maintained by the Turborepo core team.
+---
 
-## Using this example
+## 🌟 Overview
 
-Run the following command:
+**Cloud Architect AI** is an advanced, AI-driven visual diagramming and Infrastructure-as-Code (IaC) generation platform. Designed for Cloud Architects, DevOps Engineers, and IT Consultants, this tool bridges the gap between conceptual architecture design and deployment-ready code.
 
-```sh
-npx create-turbo@latest
-```
+Instead of manually drawing diagrams and then separately coding the Terraform files, **Cloud Architect AI** lets you generate both simultaneously. Describe your ideal infrastructure using Natural Language, interact with the generated React Flow canvas, and instantly export production-ready AWS Terraform HCL code.
 
-## What's inside?
+## ✨ Key Features
 
-This Turborepo includes the following packages/apps:
+- 🧠 **AI-Powered Generation**: Describe your architecture in plain English (e.g., *"A scalable web server with a PostgreSQL RDS backend"*) and instantly generate visual nodes.
+- 🎨 **Interactive Diagram Canvas**: Built with **React Flow**, drag and drop your cloud resources (Compute, Networking, Databases) visually.
+- ⚡ **Instant Terraform Export**: Click "Generate IaC" to automatically translate your visual canvas into fully functional Terraform code.
+- 🏎️ **Next.js 15 & Turbopack**: Blazing fast frontend leveraging the latest Next.js App Router and Turbopack.
+- 💅 **Tailwind CSS v4**: Beautiful, premium dark-mode UI with cutting-edge CSS compilation.
+- 🛠️ **Monorepo Architecture**: Cleanly structured using **Turborepo**, sharing configurations across the Express.js API and Next.js frontend.
 
-### Apps and Packages
+## 🏗️ Architecture & Tech Stack
 
-- `docs`: a [Next.js](https://nextjs.org/) app
-- `web`: another [Next.js](https://nextjs.org/) app
-- `@repo/ui`: a stub React component library shared by both `web` and `docs` applications
-- `@repo/eslint-config`: `eslint` configurations (includes `eslint-config-next` and `eslint-config-prettier`)
-- `@repo/typescript-config`: `tsconfig.json`s used throughout the monorepo
+This project is built as a robust **Fullstack Monorepo**:
 
-Each package/app is 100% [TypeScript](https://www.typescriptlang.org/).
+### Frontend (`apps/web`)
+- **Framework**: Next.js 15 (App Router)
+- **Styling**: Tailwind CSS v4, shadcn/ui components
+- **Canvas**: React Flow (`@xyflow/react`)
+- **Icons**: Lucide React
 
-### Utilities
+### Backend (`apps/api`)
+- **Framework**: Express.js (Native ESM)
+- **Database ORM**: Prisma
+- **Database**: SQLite (Dev) / PostgreSQL (Prod Ready)
+- **Language**: TypeScript
 
-This Turborepo has some additional tools already setup for you:
+## 🚀 Getting Started
 
-- [TypeScript](https://www.typescriptlang.org/) for static type checking
-- [ESLint](https://eslint.org/) for code linting
-- [Prettier](https://prettier.io) for code formatting
+### Prerequisites
+- Node.js (v20+)
+- npm / pnpm / yarn
 
-### Build
+### Installation
 
-To build all apps and packages, run the following command:
+1. **Clone the repository:**
+   ```bash
+   git clone https://github.com/muhammadtaimoorajmal/cloud-architect-ai.git
+   cd cloud-architect-ai
+   ```
 
-With [global `turbo`](https://turborepo.dev/docs/getting-started/installation#global-installation) installed (recommended):
+2. **Install dependencies:**
+   ```bash
+   npm install
+   ```
 
-```sh
-cd my-turborepo
-turbo build
-```
+3. **Database Setup:**
+   Initialize the Prisma SQLite database.
+   ```bash
+   cd apps/api
+   npx prisma db push
+   cd ../..
+   ```
 
-Without global `turbo`, use your package manager:
+4. **Run the Development Server:**
+   Start the Turborepo dev runner to boot both the Frontend and Backend simultaneously.
+   ```bash
+   npm run dev
+   ```
 
-```sh
-cd my-turborepo
-npx turbo build
-npm dlx turbo build
-npm exec turbo build
-```
+5. **Open the Application:**
+   Navigate to `http://localhost:3000` in your browser.
 
-You can build a specific package by using a [filter](https://turborepo.dev/docs/crafting-your-repository/running-tasks#using-filters):
+## 💡 Usage Guide
 
-With [global `turbo`](https://turborepo.dev/docs/getting-started/installation#global-installation) installed:
+1. **Generate with AI**: On the left sidebar, enter a prompt describing the infrastructure you want to build.
+2. **Review the Diagram**: Watch the interactive React Flow canvas populate with your resources.
+3. **Generate IaC**: Click the green "Generate IaC" button at the top right of the canvas.
+4. **Copy Code**: A modal will present your generated Terraform code, ready to be deployed to your AWS account!
 
-```sh
-turbo build --filter=docs
-```
+## 🤝 Built with ❤️
+This project was proudly designed and developed by **Muhammad Taimoor Ajmal**.
+Feel free to reach out and connect!
 
-Without global `turbo`:
-
-```sh
-npx turbo build --filter=docs
-npm exec turbo build --filter=docs
-npm exec turbo build --filter=docs
-```
-
-### Develop
-
-To develop all apps and packages, run the following command:
-
-With [global `turbo`](https://turborepo.dev/docs/getting-started/installation#global-installation) installed (recommended):
-
-```sh
-cd my-turborepo
-turbo dev
-```
-
-Without global `turbo`, use your package manager:
-
-```sh
-cd my-turborepo
-npx turbo dev
-npm exec turbo dev
-npm exec turbo dev
-```
-
-You can develop a specific package by using a [filter](https://turborepo.dev/docs/crafting-your-repository/running-tasks#using-filters):
-
-With [global `turbo`](https://turborepo.dev/docs/getting-started/installation#global-installation) installed:
-
-```sh
-turbo dev --filter=web
-```
-
-Without global `turbo`:
-
-```sh
-npx turbo dev --filter=web
-npm exec turbo dev --filter=web
-npm exec turbo dev --filter=web
-```
-
-### Remote Caching
-
-> [!TIP]
-> Vercel Remote Cache is free for all plans. Get started today at [vercel.com](https://vercel.com/signup?utm_source=remote-cache-sdk&utm_campaign=free_remote_cache).
-
-Turborepo can use a technique known as [Remote Caching](https://turborepo.dev/docs/core-concepts/remote-caching) to share cache artifacts across machines, enabling you to share build caches with your team and CI/CD pipelines.
-
-By default, Turborepo will cache locally. To enable Remote Caching you will need an account with Vercel. If you don't have an account you can [create one](https://vercel.com/signup?utm_source=turborepo-examples), then enter the following commands:
-
-With [global `turbo`](https://turborepo.dev/docs/getting-started/installation#global-installation) installed (recommended):
-
-```sh
-cd my-turborepo
-turbo login
-```
-
-Without global `turbo`, use your package manager:
-
-```sh
-cd my-turborepo
-npx turbo login
-npm exec turbo login
-npm exec turbo login
-```
-
-This will authenticate the Turborepo CLI with your [Vercel account](https://vercel.com/docs/concepts/personal-accounts/overview).
-
-Next, you can link your Turborepo to your Remote Cache by running the following command from the root of your Turborepo:
-
-With [global `turbo`](https://turborepo.dev/docs/getting-started/installation#global-installation) installed:
-
-```sh
-turbo link
-```
-
-Without global `turbo`:
-
-```sh
-npx turbo link
-npm exec turbo link
-npm exec turbo link
-```
-
-## Useful Links
-
-Learn more about the power of Turborepo:
-
-- [Tasks](https://turborepo.dev/docs/crafting-your-repository/running-tasks)
-- [Caching](https://turborepo.dev/docs/crafting-your-repository/caching)
-- [Remote Caching](https://turborepo.dev/docs/core-concepts/remote-caching)
-- [Filtering](https://turborepo.dev/docs/crafting-your-repository/running-tasks#using-filters)
-- [Configuration Options](https://turborepo.dev/docs/reference/configuration)
-- [CLI Usage](https://turborepo.dev/docs/reference/command-line-reference)
+[![LinkedIn](https://img.shields.io/badge/LinkedIn-0077B5?style=for-the-badge&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/muhammadtaimoorajmal/)
+[![GitHub](https://img.shields.io/badge/GitHub-100000?style=for-the-badge&logo=github&logoColor=white)](https://github.com/muhammadtaimoorajmal)
